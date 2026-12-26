@@ -1,0 +1,27 @@
+[platform]
+name = "TROPICS05"
+l1c_file_path = "/pdata4/archive/GPM/1C_TROPICS05_IT#"
+l1c_file_prefix = "1C.TROPICS05.TMS"
+
+[viewing_geometry]
+kind = "CrossTrack"
+altitude = 550e3
+scan_range = 120
+pixels_per_scan = 81
+scan_offset = 15.2e3
+
+[sensor]
+kind = "CrossTrackScanner"
+frequencies = [91.655, 184.41, 186.51, 190.31, 204.8]
+offsets = [1.4, 0.0, 1.0, 3.0, 0.0]
+polarization = [70.0, 70.0, 70.0, 70.0, -20.0]
+orographic_enhancement = [1.06184, 1.69857, 1.47418, 1.74360, 2.74331]
+beam_width = [3.0, 1.5, 1.5, 1.5, 1.4]
+pansat_products = ["l1c_xcal2025n_tropics05_tms_parv804"]
+
+[sensor.gprof_channels]
+8 = [0, 0]
+12 = [1, 0]
+13 = [1, 1]
+14 = [1, 2]
+10 = [2, 0]
