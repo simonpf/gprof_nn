@@ -7,9 +7,11 @@ GPROF V08 [3] retrievals.
 [1] Pfreundschuh, Simon, and Christian D. Kummerow. "Bridging the Sensitivity
 Gap in Precipitation Estimates from Spaceborne Radars using Passive Microwave
 Observations." arXiv preprint arXiv:2604.23745 (2026).
+
 [2] Pfreundschuh, Simon, Brown, Paula J., and Christian D. Kummerow. "Towards GPROF V08:
 A Machine-Learning Framework for Simulating Passive Microwave Observations of
 Precipitation." arXiv preprint arXiv:2611.19966 (2026).
+
 [3] Pfreundschuh, Simon, Brown, Paula J., and Christian D. Kummerow. "GPROF V08: Improving
 Satellite Precipitation Estimates Across a Heterogeneous Constellation of Passive-Microwave Sensors",
  arXiv preprint arXiv:2611.19978 (2026).
