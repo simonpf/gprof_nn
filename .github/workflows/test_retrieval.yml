@@ -2,9 +2,9 @@ name: integration_test
 
 on:
   push:
-    branches: [ main, gprof_v8 ]
+    branches: [ v0.8 ]
   pull_request:
-    branches: [ main ]
+    branches: [ v0.8 ]
 
 jobs:
   build:
