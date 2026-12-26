@@ -129,3 +129,14 @@ def test_retrieval_tmi():
     assert len(results) > 0
 
 
+def test_retrieval_tms():
+    """
+    Tests the retrieval for TMS.
+    """
+    test_file = download_test_file("tms", "l1c")
+    results = run_retrieval(test_file)
+    assert len(results) > 0
+
+    test_file = download_test_file("tms", "preprocessor")
+    results = run_retrieval(test_file)
+    assert len(results) > 0

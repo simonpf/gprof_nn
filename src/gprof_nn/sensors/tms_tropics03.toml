@@ -1,6 +1,6 @@
 [platform]
-name = "TROPICS03
-l1c_file_path = "/pdata4/archive/GPM/1C_TROPICS03IT#"
+name = "TROPICS03"
+l1c_file_path = "/pdata4/archive/GPM/1C_TROPICS03IT"
 l1c_file_prefix = "1C.TROPICS03TMS"
 
 [viewing_geometry]
