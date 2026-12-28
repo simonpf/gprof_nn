@@ -590,6 +590,47 @@ def consolidate_swath_data_tmi(swath_data: Dict[str, xr.Dataset]) -> xr.Dataset:
     return full_data
 
 
+def consolidate_swath_data_tms(swath_data: Dict[str, xr.Dataset]) -> xr.Dataset:
+    """
+    Combines data from multiple swaths into a single xarray.Dataset in the way
+    it is done by the GPROF preprocessor.
+
+    Args:
+        swath_data: A dictionary containing the observations from the separate swaths.
+
+    Return:
+        A new xarray.Dataset containing the combined observations and incidence angles.
+    """
+    pixels = swath_data[1].pixels.data
+    scans = swath_data[1].scans.data
+
+    full_data = xr.Dataset({
+        "pixels": (("pixels",), pixels),
+        "scans": (("scans",), scans)
+    })
+
+    full_tbs = np.nan * np.zeros((scans.size, pixels.size, 5))
+    full_tbs[..., 0] = swath_data[1].brightness_temperatures.data[..., 0]
+    full_tbs[..., 1] = swath_data[2].brightness_temperatures.data[..., 0]
+    full_tbs[..., 2] = swath_data[2].brightness_temperatures.data[..., 1]
+    full_tbs[..., 3] = swath_data[2].brightness_temperatures.data[..., 2]
+    full_tbs[..., 4] = swath_data[3].brightness_temperatures.data[..., 0]
+
+    eia = swath_data[1].earth_incidence_angle.data[..., 0]
+    scan_time = swath_data[1].scan_time.data
+    qflag = swath_data[1].quality_flag.data
+
+    full_data["brightness_temperatures"] = (("scans", "pixels", "channels"), full_tbs)
+    full_data["earth_incidence_angle"] = (("scans", "pixels"), eia)
+    full_data["scan_time"] = (("scans",), scan_time)
+    full_data["quality_flag"] = (("scans", "pixels"), qflag)
+
+    full_data["longitude"] = (("scans", "pixels"), swath_data[1].longitude.data)
+    full_data["latitude"] = (("scans", "pixels"), swath_data[1].latitude.data)
+
+    return full_data
+
+
 CONSOLIDATION_FUNCTIONS = {
     "gmi": consolidate_swath_data_gmi,
     "atms": consolidate_swath_data_atms,
@@ -602,6 +643,7 @@ CONSOLIDATION_FUNCTIONS = {
     "ssmis": consolidate_swath_data_ssmis,
     "tmi": consolidate_swath_data_tmi,
     "amsub": consolidate_swath_data_amsub,
+    "tms": consolidate_swath_data_tms,
 }
 
 
